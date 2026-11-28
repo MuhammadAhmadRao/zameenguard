@@ -1,0 +1,2 @@
+"""ZameenGuard FastAPI application package."""
+
