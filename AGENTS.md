@@ -58,9 +58,8 @@ zameenguard/
 ├── .gitignore                # Git ignore rules
 ├── .env.example              # Environment variable template (never commit .env)
 ├── .agents/
-│   ├── rules/                # Workspace agent rules
-│   ├── skills/               # Workspace agent skills
-│   └── workflows/            # Workspace agent workflows
+│   ├── rules/                # Always-on workspace rules
+│   └── skills/               # Workspace skills & slash-command workflows
 ├── docs/
 │   ├── ARCHITECTURE.md       # System & multi-agent architecture
 │   └── DECISIONS.md          # Architecture Decision Records (ADRs)

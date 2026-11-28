@@ -32,3 +32,14 @@ Record every non-obvious technical or product decision here with context, decisi
 - **Decision**: Keep `2aab078` intact and add the Phase 0 scaffolding as a single clean commit on `main` rather than rewriting git history.
 - **Consequences**: Remote history stays clean with no force-push required.
 
+## ADR-005: Workspace Customization Layout & Slash-Command Skills
+- **Date**: 2026-11-28
+- **Status**: Accepted
+- **Context**: Antigravity 2.0 discovers workspace customizations under `.agents/` (with `.agent/` only as a legacy fallback) and deprecates `.agents/workflows/*.md` in favor of `.agents/skills/<name>/SKILL.md` for `/<name>` slash commands. Additionally, Pakistani property records use two regional *marla* standards (`225` vs `272.25` sq ft) and 5-7-1 hyphenated CNICs.
+- **Decision**:
+  1. Keep `.agents/` as the canonical workspace root and implement all 4 slash commands (`plan`, `review`, `eval`, `deploy`) as skills under `.agents/skills/<name>/SKILL.md` instead of deprecated `.agents/workflows/*.md`.
+  2. Standardize CNIC masking to `*****-****123-4` (preserving the 5-7-1 hyphenated format with at most the last 4 digits visible).
+  3. Require an explicit `marla_basis` (`"225_sqft"`, `"272.25_sqft"`, or `"unknown"`) in document extraction schemas so Forensics never silently assumes a single conversion factor.
+- **Consequences**: Clean alignment with Antigravity 2.0 discovery and progressive disclosure, unambiguous CNIC redaction, and fewer false positives from regional *marla* differences.
+
+
