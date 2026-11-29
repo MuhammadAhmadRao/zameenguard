@@ -104,7 +104,7 @@ Every entry carries `{act, section, title, summary, source_url, verified}`:
 2. **Registration Act, 1908 — Sections 17 & 49**: Section 17(1)(b) mandates compulsory registration of sale deeds; Section 49 renders unregistered deeds ineffective to pass title or serve as primary proof of transfer.
 3. **Stamp Act, 1899 (Punjab Amendments) — Section 27-A & Schedule I (Articles 23, 5(cc))**: Stamp duty on conveyance is assessed on the higher of declared value or District Collector (DC) valuation table; e-Stamp portal reference (`https://es.punjab.gov.pk`).
 4. **Punjab Land Revenue Act, 1967 — Sections 41-A, 41-B, 42, 42-A**: Duty to report mutations (*intiqal*) and transition from manual *patwari* entry to computerized Arazi Record Centres (ARCs).
-5. **Punjab Land Records Authority (PLRA) Act, 2017 (Act VI of 2017) — Sections 17 & 28**: Establishes PLRA, computerized *fard* issuance, and overriding digitized authority (`https://www.punjab-zameen.gov.pk`, `https://onlinefard.punjab-zameen.gov.pk`, `https://eregistration.punjab-zameengov.pk` → `https://eregistration.punjab-zameen.gov.pk`).
+5. **Punjab Land Records Authority (PLRA) Act, 2017 (Act VI of 2017) — Sections 17 & 28**: Establishes PLRA, computerized *fard* issuance, and overriding digitized authority (`https://www.punjab-zameen.gov.pk`, `https://onlinefard.punjab-zameen.gov.pk`, `https://eregistration.punjab-zameen.gov.pk`).
 6. **Punjab Province Pack (`backend/knowledge/provinces/punjab/`)**: Modular YAML/JSON data holding stamp duty rate tables, sample DC valuation bands, *marla* basis rules (`225` vs `272.25` sq ft), and authority checklist templates. Every numeric entry includes `source_url` and `verified: true | false`.
 
 ---
