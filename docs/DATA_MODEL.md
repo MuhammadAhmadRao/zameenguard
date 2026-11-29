@@ -155,3 +155,4 @@ Bucket: `gs://${GCS_BUCKET_NAME}/`
   2. Deletes all objects under `gs://${GCS_BUCKET_NAME}/cases/{case_id}/`.
   3. Recursively deletes subcollections (`documents`, `extractions`, `findings`, `reports`, `audit_events`) and the parent `cases/{case_id}` document in Firestore.
   4. Returns `204 No Content`.
+

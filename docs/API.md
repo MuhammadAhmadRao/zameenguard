@@ -146,3 +146,4 @@ Download or stream the generated PDF risk report (`Content-Type: application/pdf
 ### `DELETE /api/v1/cases/{case_id}`
 Hard-delete the entire case: purges Firestore (`cases/{case_id}` and all subcollections) and Cloud Storage (`cases/{case_id}/*`).
 - **Response `204 No Content`**
+

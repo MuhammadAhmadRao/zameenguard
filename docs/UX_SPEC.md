@@ -79,3 +79,4 @@ Case Deleted ◀── [Delete Case] ── Findings & Report ◀── Live Age
 ## 3. Accessibility & Localization Guidelines
 - **RTL Support**: Toggling to `اردو` sets Flutter `Directionality(textDirection: TextDirection.rtl)`, switches all navigation labels, summaries, severity labels, and checklists to plain, everyday Urdu (avoiding dense Persianized legal jargon where plain Urdu works better).
 - **Readable Sizing**: Minimum `16sp` body font (`18sp` for Urdu Nastaliq/Naskh), `48x48dp` minimum touch targets, and non-color-only severity indicators (icon + text label + color).
+

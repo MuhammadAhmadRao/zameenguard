@@ -87,3 +87,4 @@ ZameenGuard uses a multi-agent Google ADK pipeline to extract structured data fr
   - Low-confidence OCR fields (`< 0.75`) are visually highlighted for user confirmation.
   - Weak or ambiguous flags downgraded by the Skeptic remain inspectable with explicit rationale rather than hidden or overstated.
   - Any stamp duty or DC valuation reference with `verified: false` displays an explicit *"Reference value unverified — confirm current schedule with e-Stamp / Sub-Registrar"* badge.
+

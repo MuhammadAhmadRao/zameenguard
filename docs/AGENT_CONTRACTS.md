@@ -103,3 +103,4 @@ All agents are built with `google-adk==2.15.1` (`LlmAgent` / `SequentialAgent`),
   - Surface every `verified: false` notice prominently and include the exact mandatory disclaimer.
 - **Failure Modes**: Urdu font rendering fallback in PDF, empty findings (`CLEAR` report must still include checklist of manual official steps at PLRA/ARC and e-Stamp).
 - **Testing**: PDF generation test verifying non-empty valid PDF bytes, mandatory disclaimer string presence, Urdu UTF-8 text inclusion, and zero unmasked CNICs.
+

@@ -104,3 +104,4 @@
 3. **Cut 3**: Fancy PDF layout styling (fall back to clean, minimal single-column ReportLab PDF with Urdu + English + disclaimer + checklist).
 4. **Cut 4**: Camera-specific native hooks in Flutter (standard responsive file picker already opens mobile camera/gallery on mobile web browsers).
 5. **Never Cut**: CNIC masking, HITL Extraction Review, Deterministic Forensics (`FOR-001..008`), Skeptic verification, SSE timeline, `DELETE /cases/{case_id}`, `/eval` metrics, and the non-legal-advice disclaimer.
+

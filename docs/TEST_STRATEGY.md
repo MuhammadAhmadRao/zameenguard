@@ -46,3 +46,4 @@ To test Document Intelligence (Vision) end-to-end without real documents, we wil
 4. **Fake Identities Only**: Use an explicit synthetic name/ID pool (e.g., `"Fictional Seller Tariq"`, synthetic dummy CNIC pattern `00000-0000101-1` masked in outputs).
 5. **Automated Fraud Mutator + `label.json`**:
    - Generates a clean baseline bundle (`case_clean_001`) first, then clones it and mutates **one** field (e.g., shifting `stamp_paper.issue_date` after `registry_deed.execution_date` for `FOR-005`, or halving `declared_consideration_pkr` below the Punjab Province Pack table for `FOR-008`), re-renders only the mutated document, and emits ground-truth `label.json` automatically.
+
