@@ -42,4 +42,36 @@ Record every non-obvious technical or product decision here with context, decisi
   3. Require an explicit `marla_basis` (`"225_sqft"`, `"272.25_sqft"`, or `"unknown"`) in document extraction schemas so Forensics never silently assumes a single conversion factor.
 - **Consequences**: Clean alignment with Antigravity 2.0 discovery and progressive disclosure, unambiguous CNIC redaction, and fewer false positives from regional *marla* differences.
 
+## ADR-006: Vertex AI via ADC & Service Account (No API Keys in Code)
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: ZameenGuard runs locally during development and on Google Cloud Run in production. Managing static `GEMINI_API_KEY` secrets increases leak risk and complicates IAM governance.
+- **Decision**: Standardize on Vertex AI (`GOOGLE_GENAI_USE_VERTEXAI=true`) using Application Default Credentials (`gcloud auth application-default login`) locally and the Cloud Run service account IAM role (`roles/aiplatform.user`) in production. Keep all Gemini model IDs in environment configuration and verify current model IDs from official Google documentation before configuring runtime environments.
+- **Consequences**: Zero static LLM API keys required in code or Cloud Run secrets; seamless IAM-based auditing.
+
+## ADR-007: Punjab Primary Jurisdiction via Swappable Province Packs
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: Property registration, stamp duty rates, District Collector (DC) valuation tables, and land-record portals differ across Pakistani provinces and territories (e.g., Punjab PLRA/e-Stamp vs. Islamabad ICT).
+- **Decision**: Target **Punjab** as the primary MVP jurisdiction, but isolate all stamp duty percentages, DC/valuation reference tables, *marla* conversion defaults, and authority checklist templates inside a swappable **Province Pack** data/config bundle (`backend/knowledge/provinces/<province>/`), selectable per case (`province="punjab"`).
+- **Consequences**: Forensics and Report logic remain jurisdiction-agnostic; adding an ICT (Islamabad) pack later is a data/config addition rather than a code rewrite.
+
+## ADR-008: Source-Backed & Verification-Flagged Legal/Valuation Values
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: Stamp duty schedules, DC valuation tables, and statutory section citations can change via Finance Acts or vary by tehsil/mouza. Inventing numbers would produce misleading risk flags.
+- **Decision**: Every numeric rule value (stamp duty rate, DC rate entry, fee) and statutory reference in a Province Pack or Legal Knowledge corpus MUST include `source_url` and `verified: true | false`. Any rule or finding relying on an unverified (`verified: false`) placeholder or stale rate MUST be explicitly marked as unverified in both the API payload, PDF report, and Flutter UI.
+- **Consequences**: Full auditability and honest uncertainty communication; zero fabricated statutory or valuation numbers.
+
+## ADR-009: Two-Stage ADK Orchestration, SSE Streaming & Local Curated RAG
+- **Date**: 2026-11-29
+- **Status**: Accepted
+- **Context**: The user needs a live "agent activity" timeline in Flutter, a human-in-the-loop review/correction step after document extraction, and strict section-cited legal context over a small corpus within a 6-day build timeline.
+- **Decision**:
+  1. Split execution into two stages around a Firestore-persisted Human-in-the-Loop checkpoint: **Stage 1** (`Document Intelligence` `LlmAgent` extraction) → user review/edit → **Stage 2** (ADK `Orchestrator` + `SequentialAgent` pipeline over `Forensics`, `Legal Knowledge`, `Skeptic`, and `Report`).
+  2. Stream progress events from FastAPI to Flutter using **Server-Sent Events (SSE)** (`GET /cases/{case_id}/events`) backed by an ordered Firestore/in-memory event log.
+  3. Implement Legal Knowledge RAG as a deterministic keyword/tag + section-indexed search tool over a small curated local Markdown/JSON corpus (`backend/knowledge/law/`), returning exact statute/section citations.
+- **Consequences**: Deterministic stage ordering (Skeptic never bypassed), simple firewall/Cloud Run-friendly streaming with automatic reconnects, and zero extra vector-database operational overhead.
+
+
 
