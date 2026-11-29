@@ -17,3 +17,4 @@ Execute the ZameenGuard evaluation suite and summarize results:
    - **Overall Detection Rate** (`TP / (TP + FN)`) and **False-Positive Rate** (`FP / (FP + TN)`).
    - **Per-Check Breakdown** (`FOR-001` through `FOR-007`).
    - Any missed detections or false positives with the failing `case_id` and evidence gap.
+

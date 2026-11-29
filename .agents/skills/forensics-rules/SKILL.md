@@ -94,3 +94,4 @@ All checks in this catalogue MUST execute via **deterministic Python functions**
   3. Flag if two distinct buyers or conflicting sale agreements/deeds reference the same *khasra*/plot or same stamp serial number within the case bundle.
 - **Severity**: `CRITICAL` (conflicting buyer/deed or failed online verification) / `HIGH` (encumbrance/stay note present).
 - **Required Evidence**: `document_id`s, conflicting serial/registration/status/note fields.
+

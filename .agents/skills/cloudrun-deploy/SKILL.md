@@ -69,3 +69,4 @@ If `/health` fails or regressions appear:
      --to-revisions="<LAST_GOOD_REVISION>=100"
    ```
 3. Re-verify `curl -fsS "${SERVICE_URL}/health"` after rollback.
+

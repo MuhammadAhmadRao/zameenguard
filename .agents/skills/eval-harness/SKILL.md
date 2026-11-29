@@ -55,3 +55,4 @@ Run the harness across all cases in `eval/cases/` and compute:
 
 ## 4. Reporting Output
 The harness must output both machine-readable JSON (`eval_report.json`) and a concise markdown summary table showing total cases, overall detection rate, overall false-positive rate, and per-check breakdown.
+

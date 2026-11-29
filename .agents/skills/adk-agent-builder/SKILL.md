@@ -61,3 +61,4 @@ backend/
 1. **Deterministic tools**: Test every normal case, edge case, and failure mode directly with `pytest` (no network or LLM calls needed).
 2. **Agent contracts**: Validate prompt loading, Pydantic schema round-trips, CNIC masking invariants, and ADK agent instantiation (`pytest` without live API keys via mocked/stubbed runners where appropriate).
 3. Run `backend/.venv/bin/pytest` and confirm all tests pass before committing.
+

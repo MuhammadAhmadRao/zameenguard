@@ -13,3 +13,4 @@ These guardrails are mandatory across all code, tests, evaluations, and deployme
 5. **Strict Upload Validation**: Restrict uploaded files to approved image/PDF formats (`image/jpeg`, `image/png`, `image/webp`, `application/pdf`) verified by content-type/magic bytes, and enforce an explicit maximum file size limit (e.g., 10 MB per file).
 6. **Case Deletion Required**: Provide and maintain a `DELETE /cases/{case_id}` endpoint (authenticated to the owning user) that deletes both the Firestore case/extractions/findings/audit records and the associated Cloud Storage objects.
 7. **Mandatory Non-Legal-Advice Disclaimer**: Every user-facing report, summary, and UI screen displaying findings must state clearly that ZameenGuard is NOT legal advice.
+

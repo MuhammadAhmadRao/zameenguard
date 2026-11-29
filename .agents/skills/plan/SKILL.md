@@ -17,3 +17,4 @@ Before implementing any new feature, agent, tool, endpoint, or UI screen:
    - **Test Plan**: Exact unit/integration tests (`pytest` / `flutter test`) and pass criteria.
    - **ADRs**: Note any non-obvious decision to record in `docs/DECISIONS.md`.
 3. **Wait for Approval**: Present the plan and **WAIT** for explicit user approval before editing code.
+

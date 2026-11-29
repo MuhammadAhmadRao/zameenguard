@@ -12,3 +12,4 @@ Apply these rules to all Python code under `backend/` and `eval/`:
 4. **No Bare `except:`**: Never use bare `except:` or silently swallow errors (`except Exception: pass`). Catch specific exceptions, log context safely (no PII), and raise or return structured error states.
 5. **Standard `logging` Module Only**: Use `logging.getLogger(__name__)` for all runtime logging—never `print()`. Configure log levels via `Settings.log_level` from environment configuration.
 6. **Deterministic Tools Over LLM Math**: All unit conversions, date comparisons, stamp duty calculations, and ID/name comparisons must run in deterministic Python tool functions with unit tests, never via LLM mental math.
+

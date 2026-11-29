@@ -17,3 +17,4 @@ Review the latest uncommitted changes (or the most recent commit if the working 
    - **Security & Privacy (`security-privacy.md`)**: Synthetic data only, CNIC masked (max 4 trailing digits), zero PII in logs, no secrets, upload type/size checks?
    - **Git & Tests (`git-workflow.md`)**: `.env` excluded, `.env.example` current, tests added and passing?
 3. **Report by Severity**: Group findings strictly as `CRITICAL`, `HIGH`, `MEDIUM`, and `LOW`, citing exact `file:line` and concrete fixes. If no issues exist, state that explicitly along with what was verified.
+
