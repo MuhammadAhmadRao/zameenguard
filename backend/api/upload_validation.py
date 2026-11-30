@@ -77,3 +77,4 @@ def validate_uploaded_file(
         )
 
     return detected_mime, _MIME_TO_EXT[detected_mime]
+

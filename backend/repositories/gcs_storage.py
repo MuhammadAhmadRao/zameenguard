@@ -50,3 +50,4 @@ class GCSBlobStorage(BlobStorage):
             return len(blobs)
 
         return await asyncio.to_thread(_delete_all)
+

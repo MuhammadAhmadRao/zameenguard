@@ -49,3 +49,4 @@ def test_dev_auth_bypass_rejected_in_production() -> None:
     """DEV_AUTH_BYPASS=true must raise ValidationError when app_env is production."""
     with pytest.raises(ValidationError, match="production"):
         Settings(_env_file=None, app_env="production", dev_auth_bypass=True)
+

@@ -238,3 +238,4 @@ class InMemoryBlobStorage(BlobStorage):
         for key in keys:
             self._blobs.pop(key, None)
         return len(keys)
+

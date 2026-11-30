@@ -227,3 +227,4 @@ class FirestoreCaseRepository(CaseRepository):
             async for snap in case_ref.collection(sub).stream():
                 await snap.reference.delete()
         await case_ref.delete()
+

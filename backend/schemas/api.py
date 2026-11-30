@@ -135,3 +135,4 @@ class ReportResponse(StrictModel):
     pdf_download_url: str
     created_at: datetime
     safe_note: SafeFieldValue | None = None
+

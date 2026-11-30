@@ -60,3 +60,4 @@ class AppContainer:
 def get_container() -> AppContainer:
     """Return cached singleton AppContainer."""
     return AppContainer(get_settings())
+

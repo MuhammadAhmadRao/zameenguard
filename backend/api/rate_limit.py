@@ -34,3 +34,4 @@ class SlidingWindowRateLimiter:
                     details={"limit_per_minute": self._limit},
                 )
             timestamps.append(now)
+

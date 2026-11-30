@@ -143,3 +143,4 @@ class BlobStorage(ABC):
     @abstractmethod
     async def delete_prefix(self, prefix: str) -> int:
         """Delete all objects matching a path prefix and return deleted count."""
+

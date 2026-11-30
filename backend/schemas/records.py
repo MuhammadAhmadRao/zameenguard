@@ -114,3 +114,4 @@ class AuditEventRecord(StrictModel):
     summary: str
     metadata: dict[str, Any] = Field(default_factory=dict)
     timestamp: datetime = Field(default_factory=utc_now)
+

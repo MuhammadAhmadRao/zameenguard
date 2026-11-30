@@ -146,3 +146,4 @@ def test_max_cases_per_user_and_rate_limit_and_cors() -> None:
         cors_res.headers.get("access-control-allow-origin")
         == "https://app.zameenguard.example"
     )
+

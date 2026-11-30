@@ -114,3 +114,4 @@ def test_repository_crud_audit_replay_and_cascade_delete() -> None:
         assert await blobs.get_bytes(doc.storage_uri) is None
 
     asyncio.run(_run())
+

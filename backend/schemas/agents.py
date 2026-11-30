@@ -169,3 +169,4 @@ class ReportOutput(StrictModel):
     verification_checklist: list[ChecklistItem] = Field(default_factory=list)
     unverified_notices: list[str] = Field(default_factory=list)
     pdf_storage_uri: str = ""
+

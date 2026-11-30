@@ -130,3 +130,4 @@ async def get_current_user(
 
     claims = _decode_bearer_token(token, settings)
     return _user_from_claims(claims)
+
