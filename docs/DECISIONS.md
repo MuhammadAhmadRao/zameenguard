@@ -73,5 +73,27 @@ Record every non-obvious technical or product decision here with context, decisi
   3. Implement Legal Knowledge RAG as a deterministic keyword/tag + section-indexed search tool over a small curated local Markdown/JSON corpus (`backend/knowledge/law/`), returning exact statute/section citations.
 - **Consequences**: Deterministic stage ordering (Skeptic never bypassed), simple firewall/Cloud Run-friendly streaming with automatic reconnects, and zero extra vector-database operational overhead.
 
+## ADR-010: GCP Project, Regional Layout & Separate Vertex AI Location
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: Cloud Run, Firestore, and Cloud Storage should sit together in `us-central1` for baseline low-latency persistence, while specific Vertex AI Gemini model availability can differ by region.
+- **Decision**: Use `zameenguard` as the configured `GCP_PROJECT_ID` (`GOOGLE_CLOUD_PROJECT`) and `us-central1` (`GCP_REGION`) for Cloud Run, Firestore, and Cloud Storage, while keeping `GOOGLE_CLOUD_LOCATION` as a separate environment variable for Vertex AI model endpoints.
+- **Consequences**: Vertex AI region can be switched via config without relocating Firestore or Cloud Storage resources.
+
+## ADR-011: Firebase Auth Providers & API-Only Data Access
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: Judges and first-time users should be able to try ZameenGuard quickly without mandatory account creation while preserving per-user case isolation, and raw documents/PII must stay behind server-side validation and CNIC masking.
+- **Decision**: Support **Google** and **Anonymous** Firebase Authentication providers (accepting anonymous tokens). Clients never access Firestore or Cloud Storage directly; all reads/writes pass through the FastAPI backend using Firebase Admin SDK / ADC, enforced by deny-all `firestore.rules` and `storage.rules`.
+- **Consequences**: Zero direct client-side database exposure; all upload limits, CNIC redaction, ownership checks, and cascading deletions are enforced in one place.
+
+## ADR-012: Environment-Configured Bucket & Deferred Valuation Verification
+- **Date**: 2026-11-30
+- **Status**: Accepted
+- **Context**: Cloud credits and provisioned GCS buckets are not active during initial local backend foundation work, and Punjab DC/valuation tables need careful source verification.
+- **Decision**: Configure the Cloud Storage bucket via `GCS_BUCKET` (populated during the cloud setup phase), run Milestone 1 completely against in-memory repository/blob fakes and auth mocks, and keep Punjab as the active Province Pack (`PROVINCE_PACK=punjab`) with valuation table verification scheduled in Milestone 3.
+- **Consequences**: Local backend and Flutter development proceed immediately without cloud dependencies while preserving exact Firestore/GCS production interfaces.
+
+
 
 

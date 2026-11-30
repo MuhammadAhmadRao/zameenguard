@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Clients never access Cloud Storage directly; all uploads/downloads go through the FastAPI backend via Admin SDK/ADC.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

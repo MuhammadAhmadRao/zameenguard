@@ -2,7 +2,7 @@
 name: forensics-rules
 description: >-
   Catalogue of deterministic property fraud-indicator checks (FOR-001 through
-  FOR-007) specifying inputs, Python rule logic, severity levels, and required
+  FOR-008) specifying inputs, Python rule logic, severity levels, and required
   evidence citations. Use when building Forensics tools, Forensics/Skeptic
   agents, or fraud test cases.
 ---
@@ -94,4 +94,14 @@ All checks in this catalogue MUST execute via **deterministic Python functions**
   3. Flag if two distinct buyers or conflicting sale agreements/deeds reference the same *khasra*/plot or same stamp serial number within the case bundle.
 - **Severity**: `CRITICAL` (conflicting buyer/deed or failed online verification) / `HIGH` (encumbrance/stay note present).
 - **Required Evidence**: `document_id`s, conflicting serial/registration/status/note fields.
+
+### `FOR-008`: Under-Declaration vs. Province Pack Valuation Table
+- **Inputs**: `registry_deed.declared_consideration_pkr` (or `sale_agreement.total_price_pkr`), normalized area (`kanal`/`marla`/`sq_ft`), property locality/tehsil/district, and active `ProvincePack.valuation_tables`.
+- **Deterministic Logic**:
+  1. Look up the matching DC/valuation benchmark entry for the locality and area unit from the active Province Pack (`punjab` for MVP).
+  2. Compute `estimated_dc_value = area_units * entry.rate_pkr`.
+  3. Flag if `declared_consideration_pkr < estimated_dc_value * (1 - tolerance)` (default tolerance `0.05`).
+  4. Attach `entry.source_url` and `entry.verified` to the finding; if `entry.verified == false`, set `uses_unverified_rate = true` and cap initial severity at `MEDIUM` (never `CRITICAL` on unverified rates).
+- **Severity**: `HIGH` (verified rate and large under-declaration) / `MEDIUM` (unverified reference rate or moderate under-declaration).
+- **Required Evidence**: `document_id`, `declared_consideration_pkr`, matched `valuation_table` locality/rate, computed benchmark value, `source_url`, and `verified` flag.
 
